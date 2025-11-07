@@ -8,48 +8,77 @@
     <script src="./script.js"defer></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#"><button onclick="navegar('valorFuturo')">Valor Futuro do Capital</button></a>
-            <a href="#"><button onclick="navegar('aplicacaoRegular')">Aplicação com Depositos Regulares</button></a>
-            <a href="#"><button onclick="navegar('financiamento')">Financiamento com Prestações Fixas</button></a>
-        </nav>
-    </header>
-    <h1>Calculadora do Cidadao</h1>
-    <section class="active" id="valorFuturo">
-        <strong><p>Valor futuro do Capital</p></strong>
-        <div>
-            <div class="titulo-form">
-                <strong><p>Simule o valor futuro de um capital</p></strong>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="#"><button onclick="navegar('valorFuturo')">Valor Futuro do Capital</button></a>
+                <a href="#"><button onclick="navegar('aplicacaoRegular')">Aplicação com Depositos Regulares</button></a>
+                <a href="#"><button onclick="navegar('financiamento')">Financiamento com Prestações Fixas</button></a>
+            </nav>
+        </header>
+        <h1 style="margin-top: 2rem;">Calculadora do Cidadao</h1>
+        <section class="active" id="valorFuturo">
+            <strong><p>Valor futuro do Capital</p></strong>
+            <div>
+                <div class="titulo-form">
+                    <strong><p>Simule o valor futuro de um capital</p></strong>
+                </div>
+                <div class="corpo">
+                    <label for="meses">Digite o n° de meses</label>
+                    <input type="number" id="meses"><br>
+                    <label for="juros">Digite a porcentagem de juros</label>
+                    <input type="number" id="juros"><br>
+                    <label for="meses">Digite o capital atual</label>
+                    <input type="number" id="capitalAtual"><br>
+                </div>
+                <div id="respostaV"></div>
+                <div class="btns">
+                    <button type="button" onclick="valorFuturo()" class="btn-calc">Calcular</button>
+                    <button onclick="limpar()" class="btn-calc">Limpar</button>
+                </div>
             </div>
-            <label for="meses">Digite o n° de meses</label>
-            <input type="number" id="meses"><br>
-            <label for="juros">Digite a porcentagem de juros</label>
-            <input type="number" id="juros"><br>
-            <label for="meses">Digite o capital atual</label>
-            <input type="number" id="capitalAtual"><br>
-            <button type="button" onclick="valorFuturo()">Calcular</button>
-            <div id="respostaF"></div>
-        </div>
-    </section>
-    <section id="aplicacaoRegular">
-        <strong><p>Aplicação com Depositos Regulares</p></strong>
-        <div>
-            <div class="titulo-form">
-                <strong><p>Simule a aplicação com depositos regulares</p></strong>
+        </section>
+        <section id="aplicacaoRegular">
+            <strong><p>Aplicação com Depositos Regulares</p></strong>
+            <div>
+                <div class="titulo-form">
+                    <strong><p>Simule a aplicação com depositos regulares</p></strong>
+                </div>
+                <div class="corpo">
+                    <label for="mesesA">Digite o n° de meses</label>
+                    <input type="number" id="mesesA"><br>
+                    <label for="jurosA">Digite a porcentagem de juros</label>
+                    <input type="number" id="jurosA"><br>
+                    <label for="meses">Digite o valor do Deposito Regular</label>
+                    <input type="number" id="depositoRegular"><br>
+                    <div id="respostaD"></div>
+                </div>
+                <div class="btns">
+                    <button type="button" onclick="depositosRegulares()" class="btn-calc">Calcular</button>
+                    <button onclick="limpar()" class="btn-calc">Limpar</button>
+                </div>
             </div>
-            <label for="meses">Digite o n° de meses</label>
-            <input type="number" id="meses"><br>
-            <label for="juros">Digite a porcentagem de juros</label>
-            <input type="number" id="juros"><br>
-            <label for="meses">Digite o valor do Deposito Regular</label>
-            <input type="number" id="depositoRegular"><br>
-            <button type="button" onclick="depositosRegulares()">Calcular</button>
-            <div id="respostaD"></div>
-        </div>
-    </section>
-    <section id="financiamento">
-
-    </section>
+        </section>
+        <section id="financiamento">
+            <strong><p>Financiamento com prestações fixas</p></strong>
+            <div>
+                <div class="titulo-form">
+                    <strong><p>Simule o financiamento com prestações fixas</p></strong>
+                </div>
+                <div class="corpo">
+                    <label for="mesesF">Digite o n° de meses</label>
+                    <input type="number" id="mesesF"><br>
+                    <label for="jurosF">Digite a porcentagem de juros</label>
+                    <input type="number" id="jurosF"><br>
+                    <label for="meses">Digite o valor da Prestação</label>
+                    <input type="number" id="prestacao"><br>
+                    <div id="respostaF"></div>
+                </div>
+                <div class="btns">
+                    <button type="button" onclick="financiamento()" class="btn-calc">Calcular</button>
+                    <button onclick="limpar()" class="btn-calc">Limpar</button>
+                </div>
+        </section>
+    </div>
 </body>
 </html>
